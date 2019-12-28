@@ -1,0 +1,1 @@
+This is a minimap component for the Pidesco project. It provides a way to easily navigate the active file and to mark lines of code with tooltips.
