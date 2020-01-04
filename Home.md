@@ -50,11 +50,15 @@ The following example analyzes `MethodInvocation` nodes, changes the text color 
 ```java
 public class MyInpsectionRules implements MinimapInspection {
 	@Override
-	public <N extends ASTNode> void inspect(N node, InspectionContext context) {
+	public void inspect(ASTNode node, InspectionContext context) {
 		if (node instanceof MethodInvocation) {
+			String methodName = node.getName().toString();
+			int line = context.getLineStart();
+
 			context.setForeground(Colors.PINK);
 			context.setStyle(Styles.BOLD);
-			context.addTooltip("METHOD BEING CALLED: " + node.getName().toString())
+			context.addTooltip("METHOD BEING CALLED: " + methodName);
+			context.addTooltip("LINE " + line);
 		}
 	}
 }
