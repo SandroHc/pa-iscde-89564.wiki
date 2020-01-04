@@ -1,3 +1,5 @@
+[interface]: https://github.com/SandroHc/pa-iscde-89564/blob/master/src/pa/iscde/minimap/extensibility/MinimapInspection.java
+
 This is a minimap component for the Pidesco project. It provides a way to easily navigate the active file and to mark lines of code with tooltips.
 
 # Functionality
@@ -17,14 +19,14 @@ Currently, the minimap plugin extends the following plugins:
 1. Clone the project (`git clone https://github.com/SandroHc/pa-iscde-89564.git`)
 1. Import the project into your Eclipse workspace (_File > Open Projects From File System..._)
 1. In your run settings (_Run > Run Configurations > Eclipse Application > [your configuration]_), enable the "pt.iscde.pidesco.minimap" in the "Plug-ins" tab and click "Add Required Plug-ins"
-1. Create your own implementation of the [MinimapInspection interface](https://github.com/SandroHc/pa-iscde-89564/blob/master/src/pa/iscde/minimap/extensibility/MinimapInspection.java). To have multiple inspections/rules, you will need to create multiple implementations.
+1. Create your own implementation of the [MinimapInspection interface][interface]. To have multiple inspections/rules, you will need to create multiple implementations.
 1. In your `plugin.xml`, go to the Extensions tab and add a new extension (_Add... > "pt.iscte.pidesco.minimap.inspection"_).
 1. With the new extension selected, provide the details for implementations you created in the right pane: fill the "class/id/name/description" fields. If you created more than one implementation, right-click the extension you created (in the Extensions tab), and select "_New > inspection_".
 
 
 # API
 
-In the interface provided ([MinimapInspection](https://github.com/SandroHc/pa-iscde-89564/blob/master/src/pa/iscde/minimap/extensibility/MinimapInspection.java)), the inspect method receives two parameters: `node`, and `context`. The `node` represents the current node (for a list of possible node types, see the table below). The `context` provides a way to change the source code style.
+In the interface provided ([MinimapInspection][interface]), the inspect method receives two parameters: `node`, and `context`. The `node` represents the current node (for a list of possible node types, see the table below). The `context` provides a way to change the source code style.
 
 ## Styling
 
@@ -41,7 +43,9 @@ A list of ways to markup the node being inspected (through the provided context)
 
 ## Usage
 
-To create your own inspection rules, you must create an implementation of the interface provided above, and listen for your desired node type. The following example analyzes `MethodInvocation` nodes, changes the text color and style, and adds a tooltip with the name of the method being called.
+To create your own inspection rules, you must create an implementation of the [interface][interface] provided, and listen for your desired node type.
+
+The following example analyzes `MethodInvocation` nodes, changes the text color and style, and adds a tooltip with the name of the method being called.
 
 ```java
 public class MyInpsectionRules implements MinimapInspection {
