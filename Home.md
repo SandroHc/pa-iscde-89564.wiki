@@ -10,9 +10,10 @@ This plugin can be extended to provide new inspection rules for the opened file 
 # Extensions
 Currently, the minimap plugin extends the following plugins:
 
-* ~~[Java Conventions Checker](https://github.com/pvmpa-iscteiulpt/pa-iscde-73324) - highlight convention violations~~
-* ~~[Search](https://github.com/RodolfoFarinha/pa-iscde-88812) - highlight search terms~~
-* ~~Tasks - highlight tasks~~
+* [Java Conventions Checker](https://github.com/pvmpa-iscteiulpt/pa-iscde-73324) - highlight convention violations
+* [Metrics](https://github.com/goncalodcorreia/pa.iscde.metrics) - highlight class metrics
+* [Search](https://github.com/RodolfoFarinha/pa-iscde-88812) - highlight search terms
+* [Tasks](https://github.com/livedtrid/pa-iscde-83454) - highlight tasks
 
 
 # Extending my plugin
